@@ -1,0 +1,183 @@
+/* BACKGROUND: GOLD + BLACK */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: gold;
+  background: linear-gradient(-45deg, #000000, #FFD700, #000000, #FFD700);
+  background-size: 400% 400%;
+  animation: bgMove 20s ease infinite;
+  overflow-x: hidden;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* SCREENS */
+.atm { padding-top: 50px; }
+.screen { display: none; }
+.active { display: block; }
+
+/* LOGO WITH PULSE + ROTATE ANIMATION */
+.logo-container {
+  display: inline-block;
+  border: 4px solid gold;
+  border-radius: 20px;
+  padding: 15px;
+  background: black;
+  box-shadow: 0 0 20px rgba(255,215,0,0.8);
+  animation: logoPulseRotate 3s ease-in-out infinite alternate;
+}
+
+.logo {
+  width: 180px;
+  filter: drop-shadow(2px 2px 10px gold);
+}
+
+@keyframes logoPulseRotate {
+  0% { transform: scale(1) rotate(0deg); box-shadow: 0 0 10px rgba(255,215,0,0.6); }
+  50% { transform: scale(1.05) rotate(3deg); box-shadow: 0 0 25px rgba(255,215,0,0.9); }
+  100% { transform: scale(1.1) rotate(-3deg); box-shadow: 0 0 30px rgba(255,215,0,1); }
+}
+
+/* MOVING WELCOME MARQUEE */
+.moving-title {
+  font-size: 36px;
+  font-weight: bold;
+  color: gold;
+  text-shadow: 0 0 15px gold, 0 0 25px black;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: marquee 12s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* STATIC INSERT CARD TEXT */
+.insert-text {
+  font-size: 18px;
+  opacity: 0.8;
+  margin-top: 5px;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 15px 35px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: gold;
+  color: black;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(255,215,0,0.6);
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  transform: scale(1.15) rotate(-1deg);
+  background: black;
+  color: gold;
+  box-shadow: 0 0 25px rgba(255,215,0,0.9);
+}
+
+/* GRID CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 180px);
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+.card {
+  padding: 30px;
+  border-radius: 15px;
+  background: rgba(255,215,0,0.2);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 18px;
+  color: black;
+  box-shadow: 0 0 10px rgba(255,215,0,0.5);
+}
+.card:hover {
+  transform: scale(1.1) rotate(-2deg);
+  background: rgba(255,215,0,0.4);
+  box-shadow: 0 0 25px rgba(255,215,0,0.8);
+}
+
+/* OUTPUT TEXT */
+#output {
+  margin-top: 25px;
+  font-size: 18px;
+  text-align: center;
+  color: gold;
+  text-shadow: 0 0 10px black;
+}
+
+/* KEYPADS */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 70px);
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.keypad button {
+  width: 70px;
+  height: 55px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: gold;
+  color: black;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(255,215,0,0.6);
+  transition: all 0.2s ease;
+}
+.keypad button:hover {
+  background: black;
+  color: gold;
+  transform: scale(1.1) rotate(1deg);
+  box-shadow: 0 0 20px rgba(255,215,0,0.9);
+}
+
+/* BACK BUTTON */
+.back-btn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 10px 15px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,215,0,0.7);
+  color: black;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  z-index: 10;
+}
+.back-btn:hover {
+  background: black;
+  color: gold;
+  transform: scale(1.1);
+}
+
+/* THANK YOU SCREEN */
+.thank-you h2 {
+  color: gold;
+  font-size: 32px;
+  animation: fadeIn 2s ease-in-out;
+  text-shadow: 0 0 15px gold, 0 0 20px black;
+}
+@keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+/* FOOTER */
+.footer { margin-top: 50px; font-size: 14px; color: #ccc; }
